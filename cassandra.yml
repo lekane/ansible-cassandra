@@ -50,7 +50,6 @@
 - name: Cassandra base requirements installation
   hosts:
     - all_cassandra_nodes
-  user: install_user
   become: true
   environment: "{{ proxy_env }}"
   roles:
@@ -60,7 +59,6 @@
   serial: 1
   hosts:
     - cassandra_nodes
-  user: install_user
   become: true
   environment: "{{ proxy_env }}"
   roles:
@@ -70,7 +68,6 @@
   hosts: 
     - spark_master_nodes
     - cassandra_nodes
-  user: install_user
   become: true
   environment: "{{ proxy_env }}"
   roles:
